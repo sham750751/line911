@@ -15,7 +15,7 @@ button, input { font: inherit }
 button { cursor: pointer; -webkit-tap-highlight-color: transparent }
 button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid #688b39; outline-offset: 2px }
 button[hidden], [hidden] { display: none !important }
-#app { height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto }
+#app { height: 100vh; height: 100dvh; display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) }
 .top { background: var(--pine); color: #fbfcf1; padding: 14px clamp(13px, 3vw, 28px) 0; box-shadow: 0 3px 16px #041c2030; z-index: 600 }
 .heading, .search-row { display: flex; align-items: center; gap: 10px }
 .heading { margin-bottom: 13px }
