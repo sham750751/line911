@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#122620">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'">
+<title>Атлас Леониды</title>
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="atlas.css">
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="heading">
+      <span class="brand-mark" aria-hidden="true">◈</span>
+      <div><h1>Атлас Леониды</h1><p id="catalog-size">Карта GTA VI</p></div>
+      <button id="about" class="round about" type="button" aria-label="Об атласе">i</button>
+    </div>
+    <div class="search-row">
+      <label class="query">
+        <span aria-hidden="true">⌕</span>
+        <input id="search" type="search" placeholder="Машина, тайник, район…" aria-label="Поиск на карте" maxlength="100" autocomplete="off" enterkeyhint="search">
+      </label>
+      <button id="filters" type="button" class="filter-button">Фильтры <b id="filter-count" hidden></b></button>
+    </div>
+    <nav id="shortcuts" aria-label="Быстрые фильтры"></nav>
+  </header>
+  <main id="map-shell">
+    <div id="map" aria-label="Карта Леониды"></div>
+    <div id="loading" role="status">Загружаю карту…</div>
+    <div id="map-tools">
+      <button id="zoom-in" class="round" type="button" aria-label="Приблизить">+</button>
+      <button id="zoom-out" class="round" type="button" aria-label="Отдалить">−</button>
+      <button id="reset-map" class="round" type="button" aria-label="Вся карта">◎</button>
+    </div>
+    <button id="district" type="button" class="map-pill">Выбрать район</button>
+    <button id="copyright" type="button" class="map-credit">Open GTA 6 Map · CC BY 4.0</button>
+  </main>
+  <footer class="toolbar">
+    <button id="tab-map" type="button" aria-pressed="true"><span aria-hidden="true">◈</span>Карта</button>
+    <button id="tab-list" type="button" aria-pressed="false"><span aria-hidden="true">≡</span>Список</button>
+    <button id="tab-progress" type="button" aria-pressed="false"><span aria-hidden="true">✓</span>Прогресс</button>
+  </footer>
+</div>
+<dialog id="panel" aria-labelledby="sheet-title">
+  <div class="handle" aria-hidden="true"></div>
+  <header class="sheet-heading"><h2 id="sheet-title"></h2><button id="close-sheet" type="button" class="round" aria-label="Закрыть">×</button></header>
+  <div id="sheet-body"></div>
+</dialog>
+<script src="vendor/leaflet.js"></script>
+<script src="atlas.js"></script>
+</body>
+</html>

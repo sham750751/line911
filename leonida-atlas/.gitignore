@@ -1,0 +1,6 @@
+app/src/main/assets/catalog.json
+app/src/main/assets/tiles/
+data-ru.json
+data-ru.tmp
+dist/
+__pycache__/

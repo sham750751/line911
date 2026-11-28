@@ -1,0 +1,84 @@
+:root {
+  color-scheme: light;
+  --pine: #122620;
+  --dark: #0c1c17;
+  --mint: #c6ef98;
+  --paper: #f8f7ef;
+  --ink: #182d23;
+  --quiet: #57665b;
+  --line: #e1e4d7;
+  font: 16px/1.45 system-ui, sans-serif;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--pine); color: var(--ink); overscroll-behavior: none }
+button, input { font: inherit }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid #688b39; outline-offset: 2px }
+button[hidden], [hidden] { display: none !important }
+#app { height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto }
+.top { background: var(--pine); color: #fbfcf1; padding: 14px clamp(13px, 3vw, 28px) 0; box-shadow: 0 3px 16px #041c2030; z-index: 600 }
+.heading, .search-row { display: flex; align-items: center; gap: 10px }
+.heading { margin-bottom: 13px }
+.brand-mark { display: grid; place-items: center; width: 43px; height: 43px; border-radius: 14px 4px 14px 14px; color: #142519; background: var(--mint); font-size: 27px; font-weight: 800; flex: none }
+h1 { margin: 0; font-size: clamp(21px, 6vw, 28px); line-height: 1.1; letter-spacing: -.045em }
+.heading p { margin: 3px 0 0; font-size: 12px; color: #c0cebc }
+.round { display: grid; place-items: center; font-size: 23px; width: 42px; height: 42px; border: 1px solid #d6dccb; border-radius: 12px; background: var(--paper); color: var(--ink); padding: 0 }
+.about { font: 700 17px/1 Georgia, serif; margin-left: auto; width: 38px; height: 38px; border-color: #486256; color: #edf8e6; background: #253d32; border-radius: 50% }
+.query { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; background: #f5f7eb; color: var(--ink); border-radius: 13px; padding: 0 12px }
+.query span { font-size: 27px; line-height: 1; color: #42634f }
+.query input { color: var(--ink); border: 0; background: transparent; width: 100%; min-width: 0; height: 46px; outline: none }
+.query:focus-within { outline: 2px solid #93c17d }
+.filter-button { height: 46px; flex: none; color: var(--ink); background: var(--mint); border: 0; border-radius: 13px; padding: 0 11px; font-size: 13px; font-weight: 760 }
+#filter-count { background: var(--pine); color: white; border-radius: 20px; padding: 1px 5px }
+#shortcuts { display: flex; gap: 7px; overflow: auto; padding: 11px 0 12px; scrollbar-width: none }
+#shortcuts::-webkit-scrollbar { display: none }
+.chip { color: #e0e9db; background: #243a30; border: 1px solid #446053; border-radius: 20px; white-space: nowrap; padding: 6px 12px; font-weight: 650; font-size: 13px }
+.chip[aria-pressed="true"] { color: var(--dark); background: var(--mint); border-color: var(--mint) }
+#map-shell { position: relative; min-height: 0 }
+#map { height: 100%; background: #5cafb6; z-index: 0 }
+#map-tools { position: absolute; z-index: 450; bottom: 39px; right: 12px; display: grid; gap: 7px }
+#map-tools .round, .map-pill, .map-credit { box-shadow: 0 2px 6px #132c3655 }
+.map-pill { position: absolute; z-index: 450; top: 13px; left: 12px; border: 1px solid #e1e4d7; background: var(--paper); color: var(--ink); border-radius: 30px; padding: 8px 12px; font-size: 12px; font-weight: 760 }
+.map-credit { position: absolute; z-index: 450; bottom: 8px; left: 9px; background: #122620eb; border: 0; color: #eff7e8; border-radius: 7px; font-size: 10px; padding: 3px 7px }
+#loading { position: absolute; z-index: 520; top: 45%; left: 50%; transform: translate(-50%, -50%); min-width: 150px; max-width: 88%; background: var(--paper); padding: 12px; border-radius: 12px; text-align: center }
+.toolbar { background: var(--dark); display: grid; grid-template-columns: repeat(3, 1fr); padding: 5px 9px max(7px, env(safe-area-inset-bottom)); z-index: 600 }
+.toolbar button { border: 0; border-radius: 12px; background: transparent; color: #d4dfd0; padding: 7px 4px 5px; font-size: 12px; font-weight: 650 }
+.toolbar button span { display: block; line-height: 1; font-size: 21px }
+.toolbar button[aria-pressed=true] { background: #273f32; color: var(--mint) }
+dialog { position: fixed; inset: auto 0 0; margin: 0 auto; width: min(100%, 630px); max-width: none; max-height: 81vh; max-height: 81dvh; border: 0; border-radius: 23px 23px 0 0; background: var(--paper); color: var(--ink); padding: 8px 0 max(10px, env(safe-area-inset-bottom)); box-shadow: 0 -12px 50px #0d231850 }
+dialog[open] { display: flex; flex-direction: column }
+dialog::backdrop { background: #0e241b69 }
+.handle { width: 36px; height: 4px; border-radius: 4px; margin: 0 auto 3px; background: #c5cfc0; flex: none }
+.sheet-heading { display: flex; gap: 10px; justify-content: space-between; align-items: center; padding: 8px 17px 9px; border-bottom: 1px solid var(--line); flex: none }
+h2 { margin: 0; font-size: 22px; line-height: 1.15; letter-spacing: -.025em }
+#close-sheet { border-radius: 50%; flex: none; width: 36px; height: 36px }
+#sheet-body { position: relative; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 12px 17px 16px }
+#sheet-body a { color: #295a40; font-weight: 650 }
+.sheet-actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 7px 0 11px }
+.action { background: #e8eadf; color: var(--ink); border: 0; border-radius: 11px; padding: 9px 11px; font-weight: 690 }
+.action.primary { background: var(--mint) }
+.action.small { padding: 6px 10px; font-size: 13px }
+.sheet-intro, .muted { color: var(--quiet); font-size: 13px; margin: 4px 0 8px }
+.group-title { font-size: 13px; margin: 16px 0 5px; color: #516453; font-weight: 780 }
+.row { position: relative; min-height: 49px; display: flex; align-items: center; gap: 10px; padding: 8px 2px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); text-align: left; width: 100% }
+.row input { width: 19px; height: 19px; margin: 0 3px; accent-color: #4e7e38; flex: none }
+.row strong { display: block; font-size: 14px; overflow-wrap: anywhere }
+.row small { display: block; color: var(--quiet); font-size: 12px }
+.row .count { font-size: 12px; font-weight: 750; color: var(--quiet); white-space: nowrap; margin-left: auto }
+.swatch, .badge { display: grid; place-items: center; width: 31px; height: 31px; flex: none; border-radius: 9px; background: var(--hue, #c6ef98); color: #122620; font-size: 15px }
+.badge { display: inline-flex; width: auto; min-height: 29px; height: auto; padding: 4px 9px; font-size: 12px; font-weight: 740; margin: 0 6px 5px 0 }
+.description { overflow-wrap: anywhere; white-space: pre-line; margin: 10px 0 16px; font-size: 15px }
+#sheet-title { overflow-wrap: anywhere }
+meter { height: 12px; width: 100%; accent-color: #427449 }
+.pin-shell, .cluster-shell { background: transparent; border: 0 }
+.pin { display: grid; place-items: center; width: 29px; height: 29px; background: var(--hue); border: 2px solid #17231d; border-radius: 46% 46% 46% 16%; box-shadow: 0 2px 6px #10221a55; font: 14px/1 system-ui; transform: rotate(-11deg) }
+.pin span { transform: rotate(11deg) }
+.pin.found { opacity: .55; border-color: #f7f7ec }
+.pin.saved { outline: 2px solid #fff2a7 }
+.pin.current { outline: 3px solid #fefcf0; box-shadow: 0 0 0 5px #122620aa }
+.cluster { display: grid; place-items: center; width: 36px; height: 36px; background: #1c3b30e8; color: #fffdf3; border: 2px solid #d6f6a9; border-radius: 50%; font-size: 12px; font-weight: 800; box-shadow: 0 2px 5px #142c2666 }
+.district-label { border: 0; background: #f8f7ece0; color: #153423; font-size: 10px; font-weight: 820; white-space: nowrap; border-radius: 10px; padding: 3px 7px; width: fit-content !important; text-align: center; pointer-events: none }
+@media(min-width: 720px) { .top { padding-inline: 24px } #map-tools { right: 20px } .map-pill { left: 20px } }
+.top { position: relative }
+.suggestions { position: absolute; z-index: 650; inset: 100% clamp(13px,3vw,28px) auto; background: var(--paper); color: var(--ink); border-radius: 0 0 14px 14px; padding: 5px 12px 10px; max-height: 52dvh; overflow: auto; box-shadow: 0 9px 24px #1029184d }
+.suggestions .action { margin-top: 7px }
